@@ -1,0 +1,42 @@
+{
+  "name": "pdf-bot-server",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npx tsc -b",
+    "dev": "node dist/index.js",
+    "dev:worker": "node dist/worker.js",
+    "start:all": "concurrently \"npm run dev\" \"npm run dev:worker\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "^1.27.0",
+    "@langchain/community": "^1.0.0",
+    "@langchain/google-genai": "^1.0.0",
+    "@langchain/openai": "^1.0.0",
+    "@langchain/qdrant": "^1.0.0",
+    "@langchain/textsplitters": "^1.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.4",
+    "@types/multer": "^2.0.0",
+    "bullmq": "^5.61.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "genai": "link:@types/google/genai",
+    "langchain": "^1.0.1",
+    "multer": "^2.0.2",
+    "openai": "^6.7.0"
+  },
+  "devDependencies": {
+    "@langchain/core": "^1.0.0",
+    "concurrently": "^9.2.1",
+    "pdf-parse": "^1.1.1",
+    "typescript": "^5.9.3"
+  }
+}
