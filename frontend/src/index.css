@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 64%;
+
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 12%;
+    --ring: 0 0% 80%;
+
+    --radius: 0.75rem;
+
+    /* Chat-specific tokens - Glass morphism */
+    --chat-gradient-start: 0 0% 4%;
+    --chat-gradient-end: 0 0% 8%;
+    
+    --chat-user-bg: 0 0% 18%;
+    --chat-user-fg: 0 0% 98%;
+    
+    --chat-assistant-bg: 0 0% 12%;
+    --chat-assistant-fg: 0 0% 90%;
+    
+    --chat-system-bg: 0 0% 14%;
+    --chat-system-fg: 0 0% 70%;
+    
+    --chat-input-bg: 0 0% 10%;
+    --chat-input-border: 0 0% 24%;
+    
+    --glass-bg: 0 0% 12% / 0.6;
+    --glass-border: 0 0% 100% / 0.08;
+    --glass-border-strong: 0 0% 100% / 0.12;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+  
+  /* Mobile safe area support */
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+/* Hide scrollbar until hover/scroll in Chrome */
+textarea::-webkit-scrollbar {
+  width: 6px;
+  background: transparent; /* track transparent */
+}
+
+textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(128,128,128,0.3);
+  border-radius: 9999px;
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(128,128,128,0.5); /* slightly darker on hover */
+}
+
